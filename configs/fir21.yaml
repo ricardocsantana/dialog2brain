@@ -1,0 +1,276 @@
+# Ridge FIR context sweep (delays -10..+10 s) around the 41-s optimum.
+paths:
+  dialog2brain_embeddings: ../brainai/extracted_embeddings
+  marseille_embeddings: ../Marseille_data/extracted_embeddings
+  pretrained_tribe_checkpoint: checkpoints/tribe_pretrained.ckpt
+  yeo17_network_ids: atlases/yeo17_fsaverage5.npy
+  dialog2brain_best_checkpoint_dir: outputs/tribe_finetune
+  marseille_tribe_finetuned_checkpoint_dir: outputs/transfer/tribe_weights_train_marseille
+wandb:
+  project: dialog2brain
+  entity: null
+  mode: disabled
+datasets:
+  dialog2brain:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_motion6:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_denoised_motion6
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_c4_motion6:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_c4_motion6
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_c4_m24cc5:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_c4_m24cc5
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  marseille_denoised:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_denoised
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille_c4_motion6:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_c4_motion6
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille_c4_m24cc5:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_c4_m24cc5
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+evaluation:
+  eval_states:
+  - production
+  - comprehension
+  - none
+  - overlap
+  - all
+  metrics:
+  - vertexwise_correlation
+  - yeo17_network_average_correlation
+  - yeo17_network_average_signal_correlation
+splits:
+  seed: 2026
+  validation_runs: 8
+  output_dir: splits
+linear:
+  folds: 10
+  standardize_x: true
+  fit_intercept: true
+  save_predictions: false
+  backend: torch_cuda
+  delays:
+  - -10
+  - -9
+  - -8
+  - -7
+  - -6
+  - -5
+  - -4
+  - -3
+  - -2
+  - -1
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  method: banded
+  ridge_alphas:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  - 1000.0
+  - 10000.0
+  - 100000.0
+  - 1000000.0
+  - 10000000.0
+  banded:
+    single_group: true
+    n_iter: 20
+    n_targets_batch: 500
+    max_cv_splits: 5
+    random_state: 0
+    two_stage: true
+    perc_top_voxels: 60
+    hg_max_iter: 10
+    stage2_cv: 5
+  paper_conditions:
+  - name: audio_operator+audio_participant
+    modalities:
+    - audio_operator
+    - audio_participant
+    output_dir: outputs/linear_ridge_fir21
+  - name: speaker_state
+    modalities:
+    - speaker_state
+    output_dir: outputs/linear_ridge_fir21
+  confound_conditions:
+  - name: audio_operator+audio_participant
+    modalities:
+    - audio_operator
+    - audio_participant
+    train_dataset: dialog2brain_motion6
+    output_dir: outputs/linear_ridge_fir21_motion6
+  - name: speaker_state
+    modalities:
+    - speaker_state
+    train_dataset: dialog2brain_motion6
+    output_dir: outputs/linear_ridge_fir21_motion6
+tribe:
+  folds: 10
+  seed: 33
+  window_trs: 100
+  stride_trs: 100
+  jitter_trs: 10
+  batch_size: 8
+  num_workers: 4
+  max_epochs: 30
+  lr: 0.0001
+  accelerator: auto
+  devices: 1
+  precision: bf16-mixed
+  save_checkpoint_conditions:
+  - dual_audio_tribe_init
+  - dual_audio_random_init
+  - speaker_state_only
+  finetune_conditions:
+  - name: merged_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio
+    - video
+    masks: []
+  - name: merged_audio_random_init
+    modalities:
+    - text_without_tags
+    - audio
+    - video
+    masks: []
+    pretrained: false
+  - name: dual_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+  - name: dual_audio_random_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+    pretrained: false
+  - name: dual_audio_comprehension_mask
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks:
+    - comprehension
+  - name: dual_audio_production_mask
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks:
+    - production
+  - name: speaker_state_only
+    modalities:
+    - speaker_state
+    masks: []
+  - name: speaker_state_only_wide
+    modalities:
+    - speaker_state
+    masks: []
+    projector_hidden_sizes:
+    - 1152
+    - 1152
+  manifest_conditions: []
+  best_architecture:
+    name: dual_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+transfer:
+  folds: 10
+  conditions: []

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dialog2brain"
+version = "1.0.0"
+description = "Reproduction code for Dialog2Brain: adapting a multimodal brain foundation model for natural conversation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+
+dependencies = [
+  # Upstream TRIBE v2 model code depends on these.
+  "neuralset==0.0.2",
+  "neuraltrain==0.0.2",
+  "torch>=2.5.1,<2.7",
+  "lightning",
+  "x_transformers==1.27.20",
+  "einops",
+  "numpy==2.2.6",
+  "pandas",
+  "pyarrow",
+  "pyyaml",
+  "scipy",
+  # Linear baselines: kernel ridge with per-vertex hyperparameter optimization.
+  "himalaya",
+  "scikit-learn",
+]
+
+[project.optional-dependencies]
+# Only needed for the cortical surface figure.
+figures = [
+  "matplotlib",
+  "nilearn",
+  "nibabel",
+]
+
+[project.scripts]
+dialog2brain-build-splits = "dialog2brain.build_splits:main"
+dialog2brain-validate-data = "dialog2brain.validate_data:main"
+dialog2brain-manifest = "dialog2brain.manifest:main"
+dialog2brain-linear-ridge = "dialog2brain.linear_ridge:main"
+dialog2brain-tribe-finetune = "dialog2brain.tribe_finetune:main"
+dialog2brain-transfer = "dialog2brain.transfer:main"
+dialog2brain-aggregate = "dialog2brain.aggregate:main"
+
+[tool.setuptools.packages.find]
+include = ["dialog2brain*", "tribev2*"]

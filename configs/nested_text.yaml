@@ -1,0 +1,477 @@
+# Nested speaker-state controls WITH text (pre-stated test B; see
+# scratch/HYPOTHESES_content.md). The state is added to every trunk token
+# (zero-init, never dropped) so the pretrained text slot is kept:
+#   add_state_only   state alone
+#   add_state_text   state + text (full dialogue, no speaker tags)
+#   add_state_all    state + text + both audio streams + video
+# Primary contrast: add_state_text - add_state_only. 3 seeds, measured and
+# motion-denoised targets; seed 33 rows first.
+paths:
+  dialog2brain_embeddings: ../brainai/extracted_embeddings
+  marseille_embeddings: ../Marseille_data/extracted_embeddings
+  pretrained_tribe_checkpoint: checkpoints/tribe_pretrained.ckpt
+  yeo17_network_ids: atlases/yeo17_fsaverage5.npy
+  dialog2brain_best_checkpoint_dir: outputs/tribe_finetune
+  marseille_tribe_finetuned_checkpoint_dir: outputs/transfer/tribe_weights_train_marseille
+wandb:
+  project: dialog2brain
+  entity: null
+  mode: disabled
+datasets:
+  dialog2brain:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_motion6:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_denoised_motion6
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_c4_motion6:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_c4_motion6
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  dialog2brain_c4_m24cc5:
+    embeddings: dialog2brain_embeddings
+    modality_dirs:
+      brain: brain_c4_m24cc5
+      fd_mask: brain_denoised_motion6_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text_no_tags
+      video: video
+  marseille_denoised:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_denoised
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille_c4_motion6:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_c4_motion6
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille_c4_m24cc5:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain_c4_m24cc5
+      fd_mask: brain_denoised_fdmask
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+  marseille:
+    embeddings: marseille_embeddings
+    modality_dirs:
+      brain: brain
+      speaker_state: speaker
+      audio: audio
+      audio_operator: audio_operator
+      audio_participant: audio_participant
+      text_without_tags: text
+      video: video
+evaluation:
+  eval_states:
+  - production
+  - comprehension
+  - none
+  - overlap
+  - all
+  metrics:
+  - vertexwise_correlation
+  - yeo17_network_average_correlation
+  - yeo17_network_average_signal_correlation
+splits:
+  seed: 2026
+  validation_runs: 8
+  output_dir: splits
+linear:
+  folds: 10
+  standardize_x: true
+  fit_intercept: true
+  save_predictions: false
+  backend: torch_cuda
+  delays:
+  - -5
+  - -4
+  - -3
+  - -2
+  - -1
+  - 0
+  - 1
+  - 2
+  - 3
+  method: banded
+  ridge_alphas:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  - 1000.0
+  - 10000.0
+  - 100000.0
+  - 1000000.0
+  - 10000000.0
+  banded:
+    single_group: true
+    n_iter: 20
+    n_targets_batch: 500
+    max_cv_splits: 5
+    random_state: 0
+    two_stage: true
+    perc_top_voxels: 60
+    hg_max_iter: 10
+    stage2_cv: 5
+  paper_conditions:
+  - name: text_without_tags
+    modalities:
+    - text_without_tags
+  - name: audio_operator
+    modalities:
+    - audio_operator
+  - name: audio_participant
+    modalities:
+    - audio_participant
+  - name: video
+    modalities:
+    - video
+  - name: audio_operator+audio_participant
+    modalities:
+    - audio_operator
+    - audio_participant
+  - name: audio_operator+audio_participant+text_without_tags+video
+    modalities:
+    - audio_operator
+    - audio_participant
+    - text_without_tags
+    - video
+  - name: speaker_state
+    modalities:
+    - speaker_state
+  confound_conditions:
+  - name: audio_operator+audio_participant
+    modalities:
+    - audio_operator
+    - audio_participant
+    train_dataset: dialog2brain_motion6
+    output_dir: outputs/linear_ridge_motion6
+  - name: speaker_state
+    modalities:
+    - speaker_state
+    train_dataset: dialog2brain_motion6
+    output_dir: outputs/linear_ridge_motion6
+tribe:
+  folds: 10
+  seed: 33
+  window_trs: 100
+  stride_trs: 100
+  jitter_trs: 10
+  batch_size: 8
+  num_workers: 4
+  max_epochs: 30
+  lr: 0.0001
+  accelerator: auto
+  devices: 1
+  precision: bf16-mixed
+  save_checkpoint_conditions: []
+  finetune_conditions:
+  - name: merged_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio
+    - video
+    masks: []
+  - name: merged_audio_random_init
+    modalities:
+    - text_without_tags
+    - audio
+    - video
+    masks: []
+    pretrained: false
+  - name: dual_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+  - name: dual_audio_random_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+    pretrained: false
+  - name: dual_audio_comprehension_mask
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks:
+    - comprehension
+  - name: dual_audio_production_mask
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks:
+    - production
+  - name: speaker_state_only
+    modalities:
+    - speaker_state
+    masks: []
+  - name: speaker_state_only_wide
+    modalities:
+    - speaker_state
+    masks: []
+    projector_hidden_sizes:
+    - 1152
+    - 1152
+  - name: slot_state_only
+    modalities: &id001
+    - speaker_state
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+    absent_modalities:
+    - audio_operator
+    - audio_participant
+    - video
+  - name: slot_state_av
+    modalities: *id001
+    audio_fusion: linear
+    masks: []
+    absent_modalities: []
+  - name: slot_state_confederate
+    modalities: *id001
+    audio_fusion: linear
+    masks: []
+    absent_modalities:
+    - audio_participant
+  - name: slot_av_nostate
+    modalities: *id001
+    audio_fusion: linear
+    masks: []
+    absent_modalities:
+    - speaker_state
+  - name: add_state_only
+    modalities: &id002
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+    state_injection: additive
+    absent_modalities: *id002
+  - name: add_state_text
+    modalities: *id002
+    audio_fusion: linear
+    masks: []
+    state_injection: additive
+    absent_modalities:
+    - audio_operator
+    - audio_participant
+    - video
+  - name: add_state_all
+    modalities: *id002
+    audio_fusion: linear
+    masks: []
+    state_injection: additive
+    absent_modalities: []
+  manifest_conditions:
+  - condition: add_state_only
+    run_name: add_state_only_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_text
+    run_name: add_state_text_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_all
+    run_name: add_state_all_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_only
+    run_name: add_state_only_motion6_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_text
+    run_name: add_state_text_motion6_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_all
+    run_name: add_state_all_motion6_seed33
+    seed: 33
+    set: tribe.seed=33
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_only
+    run_name: add_state_only_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_text
+    run_name: add_state_text_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_all
+    run_name: add_state_all_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_only
+    run_name: add_state_only_motion6_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_text
+    run_name: add_state_text_motion6_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_all
+    run_name: add_state_all_motion6_seed34
+    seed: 34
+    set: tribe.seed=34
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_only
+    run_name: add_state_only_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_text
+    run_name: add_state_text_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_all
+    run_name: add_state_all_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+  - condition: add_state_only
+    run_name: add_state_only_motion6_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_text
+    run_name: add_state_text_motion6_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  - condition: add_state_all
+    run_name: add_state_all_motion6_seed35
+    seed: 35
+    set: tribe.seed=35
+    output_dir: outputs/tribe_nested_text
+    train_dataset: dialog2brain_motion6
+  best_architecture:
+    name: dual_audio_tribe_init
+    modalities:
+    - text_without_tags
+    - audio_operator
+    - audio_participant
+    - video
+    audio_fusion: linear
+    masks: []
+  save_predictions: true
+transfer:
+  folds: 10
+  conditions:
+  - name: tribe_zeroshot_dialog2brain
+    source_weights: tribe_pretrained
+    train_dataset: none
+    eval_dataset: dialog2brain
+  - name: tribe_zeroshot_marseille
+    source_weights: tribe_pretrained
+    train_dataset: none
+    eval_dataset: marseille
+  - name: best_zeroshot_marseille
+    source_weights: dialog2brain_best
+    train_dataset: none
+    eval_dataset: marseille
+  - name: best_average_subject_dialog2brain
+    source_weights: dialog2brain_best
+    subject_head: average
+    train_dataset: none
+    eval_dataset: dialog2brain
+  - name: tribe_weights_train_marseille
+    source_weights: tribe_pretrained
+    train_dataset: marseille
+    eval_dataset: marseille
+  - name: best_weights_finetune_marseille
+    source_weights: dialog2brain_best
+    train_dataset: marseille
+    eval_dataset:
+    - dialog2brain
+    - marseille
+  - name: marseille_only_zeroshot_dialog2brain
+    source_weights: marseille_tribe_finetuned
+    train_dataset: none
+    eval_dataset: dialog2brain
+  - name: tribe_weights_train_marseille_denoised
+    source_weights: tribe_pretrained
+    train_dataset: marseille_denoised
+    eval_dataset: marseille_denoised
+  - name: best_weights_finetune_marseille_denoised
+    source_weights: dialog2brain_best
+    train_dataset: marseille_denoised
+    eval_dataset: marseille_denoised

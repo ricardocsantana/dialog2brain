@@ -1,0 +1,26 @@
+# Everything the pipeline produces, with one exception: the small aggregated
+# tables the paper reports from are tracked, so the reported numbers can be
+# read off without re-running the jobs. `splits/` is deliberately NOT ignored
+# either: the cross-validation folds are tracked so a re-run uses identical
+# partitions.
+outputs/*
+!outputs/tables/
+# Job manifests: each Slurm array was launched as
+#   sbatch --array=0-N slurm/run_array_arrhenius.sbatch outputs/<name>_manifest.csv [--config ...]
+!outputs/*_manifest.csv
+outputs/tables/*
+!outputs/tables/*_summary.csv
+!outputs/tables/paper_pvalues.csv
+# Superseded aggregation over an incomplete sweep; kept locally, not reported.
+outputs/tables/tribe_partial_*
+
+logs/
+# Model weights: 677 MB for the pretrained checkpoint, the same again per
+# retained fold. See README, "Obtaining the checkpoints".
+*.ckpt
+__pycache__/
+*.pyc
+.DS_Store
+
+# Packaging artifacts
+*.egg-info/
