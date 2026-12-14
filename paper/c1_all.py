@@ -1,4 +1,7 @@
-"""Clock-only control. Marseille nested ladder, measured target, 3 seeds x 10 folds.
+"""Clock-only control. Marseille nested ladder, measured and C4 targets, 3 seeds x 10 folds.
+fuse_* = the nested design of the paper (state merged into the text slot, text kept; as on NeuroEngage).
+slot_* = the earlier ladder in which the state replaced text (no text input); kept for the stimuli-without-state
+and confederate-only models, which exist only in that design. slot_clock_only withholds every input.
 Participant-level Fisher-z mean of whole-brain per-scan correlation (scan_scores.csv, roi=all), paired sign-flip."""
 import glob
 from pathlib import Path
@@ -9,14 +12,17 @@ def signflip(d, n=100000):
     f = rng.choice([-1, 1], size=(n, len(d)))
     return ((np.abs((f * d).mean(1)) >= abs(d.mean())).sum() + 1) / (n + 1)
 ps = lambda p: "<.001" if p < .001 else f"{p:.3f}"
-O = "outputs/tribe_nested_marseille"
+O = {"slot": "outputs/tribe_nested_marseille", "fuse": "outputs/tribe_nested_fused_marseille"}
 TGT = {"measured": "marseille", "c4_motion6": "marseille_c4_motion6", "c4_m24cc5": "marseille_c4_m24cc5"}
 def load(cond, col, tgt):
-    fs = [f for s in (33, 34, 35) for f in glob.glob(f"{O}/{cond}_{TGT[tgt]}_seed{s}/fold-*/scan_scores.csv")]
+    fs = [f for s in (33, 34, 35) for f in glob.glob(f"{O[cond.split('_')[0]]}/{cond}_{TGT[tgt]}_seed{s}/fold-*/scan_scores.csv")]
     m = pd.concat([pd.read_csv(f) for f in fs]); m = m[m.roi == "all"]
     return len(fs), m.groupby("subject")[col].mean()
-C = ["slot_clock_only", "slot_state_only", "slot_av_nostate", "slot_state_av", "slot_state_confederate"]
-PAIRS = [("slot_state_only", "slot_clock_only"), ("slot_av_nostate", "slot_clock_only"), ("slot_state_av", "slot_clock_only"),
+C = ["slot_clock_only", "fuse_state_only", "fuse_state_text", "fuse_state_all",
+     "slot_state_only", "slot_av_nostate", "slot_state_av", "slot_state_confederate"]
+PAIRS = [("fuse_state_only", "slot_clock_only"), ("fuse_state_all", "fuse_state_only"), ("fuse_state_text", "fuse_state_only"),
+         ("fuse_state_all", "fuse_state_text"),
+         ("slot_state_only", "slot_clock_only"), ("slot_av_nostate", "slot_clock_only"), ("slot_state_av", "slot_clock_only"),
          ("slot_state_av", "slot_av_nostate"), ("slot_state_av", "slot_state_only"), ("slot_state_confederate", "slot_state_only")]
 rows = []
 for tgt in TGT:

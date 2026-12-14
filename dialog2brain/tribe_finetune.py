@@ -716,11 +716,19 @@ def run_condition(config: dict[str, Any], *, condition: str, fold: int, dataset:
         # validation loss is what gets evaluated, not the last one. Only the
         # conditions in `tribe.save_checkpoint_conditions` keep the file
         # afterwards (see below) -- the rest are deleted once scored.
-        callback = ModelCheckpoint(dirpath=output, filename="best", monitor="val/loss", mode="min", save_top_k=1, save_weights_only=True)
+        # With D2B_CKPT_DIR set (e.g. node-local scratch), the ~5 GB checkpoint of a run that nothing
+        # keeps is written there and removed as soon as the best epoch is loaded, so many concurrent
+        # runs do not fill a shared project disk. Results-neutral: the same best-val-loss epoch is scored.
+        import os, shutil
+        keep = (run_name or condition) in set(config["tribe"].get("save_checkpoint_conditions") or [])
+        ckpt_dir = Path(os.environ["D2B_CKPT_DIR"]) / f"{output_dir.name}_{run_name or condition}_fold{fold}_{os.getpid()}" if os.environ.get("D2B_CKPT_DIR") and not keep else output
+        callback = ModelCheckpoint(dirpath=ckpt_dir, filename="best", monitor="val/loss", mode="min", save_top_k=1, save_weights_only=True)
         trainer = pl.Trainer(accelerator=config["tribe"].get("accelerator", "auto"), devices=int(config["tribe"].get("devices", 1)), precision=config["tribe"].get("precision", "bf16-mixed"), max_epochs=int(config["tribe"].get("max_epochs", 15)), callbacks=[callback], logger=False, log_every_n_steps=5)
         trainer.fit(module, loaders["train"], loaders["validation"])
         if callback.best_model_path:
             load_checkpoint_strict(module, Path(callback.best_model_path))
+        if ckpt_dir != output:
+            shutil.rmtree(ckpt_dir, ignore_errors=True)
         module.to(trainer.strategy.root_device)
 
     # Held-out participants (leave-subjects-out splits) own a readout row that never

@@ -49,9 +49,11 @@ def scans(prefix, t, roi="all", col="z_all", root="outputs/tribe_nested_fused"):
     return m.groupby("subject")[col].mean()
 
 
-def mscans(cond, t, col="z_all"):
-    fs = [f for s in (33, 34, 35) for f in glob.glob(f"outputs/tribe_nested_marseille/{cond}_{MSUF[t]}_seed{s}/fold-*/scan_scores.csv")]
-    m = pd.concat([pd.read_csv(f) for f in fs]); m = m[m.roi == "all"]
+def mscans(cond, t, col="z_all", roi="all", root="outputs/tribe_nested_fused_marseille"):
+    # Marseille nested models use the NeuroEngage fused design (state merged into the text slot, text kept);
+    # the clock-only model has every input withheld and comes from the clock ladder (tribe_nested_marseille).
+    fs = [f for s in (33, 34, 35) for f in glob.glob(f"{root}/{cond}_{MSUF[t]}_seed{s}/fold-*/scan_scores.csv")]
+    m = pd.concat([pd.read_csv(f) for f in fs]); m = m[m.roi == roi]
     # no minimum-TR filter: Marseille blocks are ~60 TRs, as in c1_contrasts.py
     return m.groupby("subject")[col].mean()
 
@@ -85,14 +87,18 @@ ROWS = [
     ("Marseille", None, None),
     ("", "Our-init fine-tune $-$ state-only", lambda t: (transfer("best_weights_finetune_marseille", t), mstate(t))),
     ("", "TRIBE-init fine-tune $-$ state-only", lambda t: (transfer("tribe_weights_train_marseille", t), mstate(t))),
-    ("", "State $-$ clock only", lambda t: (mscans("slot_state_only", t), mscans("slot_clock_only", t))),
-    ("", "State+stimuli $-$ state, one model", lambda t: (mscans("slot_state_av", t), mscans("slot_state_only", t))),
-    ("", "\\quad silent scans", lambda t: (mscans("slot_state_av", t, "z_clean"), mscans("slot_state_only", t, "z_clean"))),
+    ("", "State $-$ clock only", lambda t: (mscans("fuse_state_only", t), mscans("slot_clock_only", t, root="outputs/tribe_nested_marseille"))),
+    ("", "State+stimuli $-$ state, one model", lambda t: (mscans("fuse_state_all", t), mscans("fuse_state_only", t))),
+    ("", "\\quad silent scans, whole cortex", lambda t: (mscans("fuse_state_all", t, "z_clean"), mscans("fuse_state_only", t, "z_clean"))),
+    ("", "\\quad silent scans, auditory", lambda t: (mscans("fuse_state_all", t, "z_clean", "aud_4"), mscans("fuse_state_only", t, "z_clean", "aud_4"))),
+    ("", "\\quad silent scans, language", lambda t: (mscans("fuse_state_all", t, "z_clean", "lang_15_17"), mscans("fuse_state_only", t, "z_clean", "lang_15_17"))),
 ]
 
 recs = []
+section = ""
 for sec, label, fn in ROWS:
     if fn is None:
+        section = sec
         continue
     for t in SUF:
         a, b = fn(t)
@@ -103,7 +109,7 @@ for sec, label, fn in ROWS:
         p = stats.permutation_test((d,), lambda x, axis: np.mean(x, axis=axis), permutation_type="samples",
                                    n_resamples=499_999, alternative="two-sided",
                                    random_state=zlib.crc32(f"{label}{t}".encode()) % 9973).pvalue
-        recs.append(dict(row=label, target=t, dz=d.mean(), pos=int((d > 0).sum()), n=len(d), p=p))
+        recs.append(dict(section=section, row=label, target=t, dz=d.mean(), pos=int((d > 0).sum()), n=len(d), p=p))
 R = pd.DataFrame(recs)
 R["p_holm"] = _holm(list(R.p))
 R["stars"] = R.p_holm.map(lambda q: "***" if q < .001 else "**" if q < .01 else "*" if q < .05 else "")
@@ -112,11 +118,12 @@ R.to_csv(OUT / "table2.csv", index=False)
 lines = []
 for sec, label, fn in ROWS:
     if fn is None:
+        section = sec
         lines += ([r"\midrule"] if lines else []) + [rf"\multicolumn{{4}}{{l}}{{\textit{{{sec}}}}} \\"]
         continue
     cells = []
     for t in SUF:
-        r = R[(R.row == label) & (R.target == t)]
+        r = R[(R.section == section) & (R.row == label) & (R.target == t)]
         cells.append("---" if r.empty else f"${r.dz.iloc[0]:+.3f}${r.stars.iloc[0]}")
     lines.append(f"{label} & " + " & ".join(cells) + r" \\")
 (OUT / "table2_body.tex").write_text("\n".join(lines) + "\n")

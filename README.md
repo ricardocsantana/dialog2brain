@@ -33,7 +33,7 @@ build_pvalues.py       Every reported p-value, from the aggregated tables
 configs/*.yaml         The control experiments (nested, frozen, held-out
                        participants, Marseille clock ladder, long-context ridge)
 paper/                 One script per paper table or in-text number (see below)
-results/               Every per-run score the paper uses, compact (38 MB)
+results/               Every per-run score the paper uses, compact (52 MB)
 unpack_results.py      Rebuilds outputs/<run>/metrics.csv from results/
 figures/               Cortical gain maps (Figure 2 and Figure S1)
 outputs/tables/        The aggregated result tables, as reported
@@ -69,7 +69,7 @@ silent-scan scores of the nested models. Participants appear only as anonymized
 ```bash
 python unpack_results.py          # results/ -> outputs/<run>/metrics.csv, scan_scores.csv
 ./reproduce.sh --analyse          # aggregate tables and p-values (Table 1)
-python paper/table2.py            # Table 2: every control margin, Holm over 43 tests
+python paper/table2.py            # Table 2: every control margin, Holm over 49 tests
 python paper/context_matched.py   # 41 s ridge vs. the TRIBE state model
 ```
 
@@ -109,7 +109,7 @@ Two corpora:
 | Corpus | Config name | Participants | Runs | Role |
 | --- | --- | --- | --- | --- |
 | NeuroEngage | `dialog2brain` | 26 | 78 | Main experiments |
-| Marseille | `marseille` | 25 | 297 | Cross-corpus transfer only |
+| Marseille | `marseille` | 25 | 297 | Cross-corpus transfer; nested and clock controls |
 
 Check the data before running anything:
 
@@ -188,6 +188,23 @@ conversational content should beat a model that knows only the turn-taking
 timing. Note that TRIBE has no pretrained projector for such an input, so in
 `speaker_state_only` the backbone is pretrained but that one input layer starts
 random; `run_summary.json` records this explicitly for every run.
+
+**Nested controls** (`configs/nested_fused.yaml`, `state_injection: text_fusion`) — the
+speaker state gets its own projector and a learned linear layer merges it with the
+text projection in TRIBE's text slot, so text, both audio streams, and video keep
+their pretrained projectors. `fuse_state_only`, `fuse_state_text`, and
+`fuse_state_all` differ only in which inputs are withheld (fed as zeros). The same
+design is run on both corpora, 3 seeds each: NeuroEngage
+(`outputs/nested_fused_manifest.csv`) and Marseille
+(`outputs/nested_fused_marseille_manifest.csv`, built by `build_fused_marseille.py`).
+The Marseille clock-only model (`slot_clock_only`, every input withheld) comes from
+`configs/nested_marseille.yaml`; that file's other `slot_*` models are an earlier
+ladder in which the state *replaced* text, reported only in Table S4.
+
+Setting `D2B_CKPT_DIR` (for example to node-local scratch) makes runs whose
+checkpoint is not kept write it there and delete it right after scoring, instead
+of in the run's output directory. With many runs in parallel this keeps ~5 GB per
+run off a shared disk; results are unchanged.
 
 ## How results are computed
 

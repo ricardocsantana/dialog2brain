@@ -32,9 +32,9 @@ Audio is the strongest linear modality, and adding text and video to it does not
 
 ## Statistics
 
-Model comparisons use a two-sided paired sign-flip permutation test on participant-level Fisher-z values with 499,999 resamples. With 25 or 26 participants this is a Monte Carlo test whose p has a floor of 4×10^-6; over the largest family (43 tests) the smallest attainable Holm-adjusted p is 1.7×10^-4, so resampling never decides a significance tier. Above-chance claims use a one-sided one-sample t-test, and gain maps use the paired two-sided t-test per vertex with Benjamini–Hochberg FDR over tested vertices. A vertex is tested if it lies in the Yeo-17 cortical mask and is finite for every participant (18,715 vertices on the measured target, 18,034 on the denoised targets).
+Model comparisons use a two-sided paired sign-flip permutation test on participant-level Fisher-z values with 499,999 resamples. With 25 or 26 participants this is a Monte Carlo test whose p has a floor of 4×10^-6; over the largest family (49 tests) the smallest attainable Holm-adjusted p is 2.0×10^-4, so resampling never decides a significance tier. Above-chance claims use a one-sided one-sample t-test, and gain maps use the paired two-sided t-test per vertex with Benjamini–Hochberg FDR over tested vertices. A vertex is tested if it lies in the Yeo-17 cortical mask and is finite for every participant (18,715 vertices on the measured target, 18,034 on the denoised targets).
 
-Holm families are defined by question. In Table 1 of the paper, the measured-target architecture and transfer comparisons form one family (23 tests), the two above-chance tests another, and each denoised target its own (7 tests). Table 2 of the paper is one family of 43 tests.
+Holm families are defined by question. In Table 1 of the paper, the measured-target architecture and transfer comparisons form one family (23 tests), the two above-chance tests another, and each denoised target its own (7 tests). Table 2 of the paper is one family of 49 tests.
 
 ## Supplementary Results
 
@@ -68,7 +68,7 @@ in this table is positive at p<.05 in every region and on every target.
 | State+confederate stream − state | +.002 | +.003 | +.001 | +.010** | +.010** | +.007 | +.003 | +.005 | +.005 |
 | State+participant text − state | -.001 | +.002 | +.001 | +.002 | +.005 | +.004 | -.001 | +.003 | +.000 |
 
-**Clock.** On NeuroEngage we estimate the clock four ways (seed 33): (A) the fitted model with every input zeroed, (B) each run's prediction scored against another run of the same participant, (C) a run's BOLD against the mean of the participant's other runs, aligned by run TR or window position, and (D) ridge on a raised-cosine basis over window position. Equivalence to zero is tested by two one-sided tests at ±0.02 in z (Table S3). On Marseille, the ladder (Table S4) shows that once stimuli are present, adding state changes little (Δz +0.002, +0.001, -0.002), consistent with the audio streams already indicating who is speaking. The confederate stream adds nothing reliable beyond state (|Δz|≤0.011, all p≥.29, on all timepoints and on silent scans).
+**Clock.** On NeuroEngage we estimate the clock four ways (seed 33): (A) the fitted model with every input zeroed, (B) each run's prediction scored against another run of the same participant, (C) a run's BOLD against the mean of the participant's other runs, aligned by run TR or window position, and (D) ridge on a raised-cosine basis over window position. Equivalence to zero is tested by two one-sided tests at ±0.02 in z (Table S3). On Marseille, the ladder (Table S4) uses the nested design of the paper (state merged with the text projection, text kept). Text alone adds nothing beyond state (Δz −0.002, −0.005, −0.002); the gain comes with the audio and video streams. An earlier ladder in which the state replaced text (no text input; Table S4, lower rows) gives similar state and state+stimuli margins and two further checks: once stimuli are present, adding state changes little (Δz +0.002, +0.001, −0.002), consistent with the audio streams already indicating who is speaking, and the confederate stream adds nothing reliable beyond state (|Δz|≤0.011, all p≥.29, on all timepoints and on silent scans).
 
 **Table S3.** Clock floors (participant-level r). TOST: equivalence to zero within ±0.02 in z. Marseille is the positive control.
 
@@ -83,14 +83,18 @@ in this table is positive at p<.05 in every region and on every target.
 | Mar. | (C) stereotypy, run TR | 0.122 | — |
 | Mar. | (D) clock-only ridge | 0.122 | — |
 
-**Table S4.** Marseille clock ladder: held-out r, all timepoints / silent scans, three seeds, n=25.
+**Table S4.** Marseille clock ladder: held-out r, all timepoints / silent scans, three seeds, n=25. Upper rows: the nested design of the paper (text kept). Lower rows: the earlier design in which the state replaced text.
 
 | Model | M | 6P | 24P+CC |
 |---|---|---|---|
 | Clock only | .143 / .110 | .129 / .094 | .099 / .072 |
+| State | .249 / .228 | .217 / .255 | .166 / .212 |
+| State+text | .248 / .227 | .212 / .254 | .165 / .215 |
+| State+stimuli | .271 / .273 | .235 / .285 | .178 / .232 |
+| *State replaces text:* |  |  |  |
 | State | .256 / .249 | .215 / .263 | .167 / .222 |
-| Stimuli, no state | .273 / .273 | .233 / .279 | .180 / .227 |
-| State+stimuli | .275 / .284 | .234 / .283 | .178 / .222 |
+| Stimuli (audio, video), no state | .273 / .273 | .233 / .279 | .179 / .227 |
+| State+audio+video | .275 / .284 | .234 / .283 | .178 / .222 |
 | State+confederate | .259 / .259 | .216 / .253 | .165 / .212 |
 
 **Long-context ridge.** Table S5 compares our model with ridge given 41 s and 101 s of context. A 41 s window improves ridge state and audio models (Δz +0.027 and +0.020 over 9 s, both p<.001). Going from 41 s to 101 s lowers ridge accuracy for every input; against 9 s, the 101 s state and audio models are not reliably better (+0.013, p=.19; +0.004, p=.65), and the model with all modalities is worse (-0.015, p=.04).
