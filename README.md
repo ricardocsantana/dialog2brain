@@ -69,7 +69,7 @@ silent-scan scores of the nested models. Participants appear only as anonymized
 ```bash
 python unpack_results.py          # results/ -> outputs/<run>/metrics.csv, scan_scores.csv
 ./reproduce.sh --analyse          # aggregate tables and p-values (Table 1)
-python paper/table2.py            # Table 2: every control margin, Holm over 49 tests
+python paper/table2.py            # Table 2: every control margin, Holm over 52 tests
 python paper/context_matched.py   # 41 s ridge vs. the TRIBE state model
 ```
 

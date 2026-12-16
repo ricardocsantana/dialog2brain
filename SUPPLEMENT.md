@@ -32,9 +32,9 @@ Audio is the strongest linear modality, and adding text and video to it does not
 
 ## Statistics
 
-Model comparisons use a two-sided paired sign-flip permutation test on participant-level Fisher-z values with 499,999 resamples. With 25 or 26 participants this is a Monte Carlo test whose p has a floor of 4×10^-6; over the largest family (49 tests) the smallest attainable Holm-adjusted p is 2.0×10^-4, so resampling never decides a significance tier. Above-chance claims use a one-sided one-sample t-test, and gain maps use the paired two-sided t-test per vertex with Benjamini–Hochberg FDR over tested vertices. A vertex is tested if it lies in the Yeo-17 cortical mask and is finite for every participant (18,715 vertices on the measured target, 18,034 on the denoised targets).
+Model comparisons use a two-sided paired sign-flip permutation test on participant-level Fisher-z values with 499,999 resamples. With 25 or 26 participants this is a Monte Carlo test whose p has a floor of 4×10^-6; over the largest family (52 tests) the smallest attainable Holm-adjusted p is 2.1×10^-4, so resampling never decides a significance tier. Above-chance claims use a one-sided one-sample t-test, and gain maps use the paired two-sided t-test per vertex with Benjamini–Hochberg FDR over tested vertices. A vertex is tested if it lies in the Yeo-17 cortical mask and is finite for every participant (18,715 vertices on the measured target, 18,034 on the denoised targets).
 
-Holm families are defined by question. In Table 1 of the paper, the measured-target architecture and transfer comparisons form one family (23 tests), the two above-chance tests another, and each denoised target its own (7 tests). Table 2 of the paper is one family of 49 tests.
+Holm families are defined by question. In Table 1 of the paper, the measured-target architecture and transfer comparisons form one family (23 tests), the two above-chance tests another, and each denoised target its own (10 tests). Table 2 of the paper is one family of 52 tests.
 
 ## Supplementary Results
 

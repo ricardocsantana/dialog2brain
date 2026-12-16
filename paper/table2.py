@@ -76,6 +76,9 @@ ROWS = [
     ("", "\\quad silent scans, whole cortex", lambda t: (scans("fuse_state_all", t, col="z_clean"), scans("fuse_state_only", t, col="z_clean"))),
     ("", "\\quad silent scans, auditory", lambda t: (scans("fuse_state_all", t, "aud_4", "z_clean"), scans("fuse_state_only", t, "aud_4", "z_clean"))),
     ("", "\\quad silent scans, language", lambda t: (scans("fuse_state_all", t, "lang_15_17", "z_clean"), scans("fuse_state_only", t, "lang_15_17", "z_clean"))),
+    # The confederate's stream alone (words, audio, video) on silent scans: the paper cites it in the
+    # text, so it is corrected with the rest of the table.
+    ("", "\\quad silent scans, auditory, confederate stream only", lambda t: (scans("fuse_confall", t, "aud_4", "z_clean", root="outputs/tribe_nested_conf"), scans("fuse_state_only", t, "aud_4", "z_clean"))),
     ("", "Full $-$ state-only, unseen participants", lambda t: (tribe("dual_audio_tribe_init_loso", t, "outputs/tribe_loso"), tribe("speaker_state_only_loso", t, "outputs/tribe_loso")) if t == "measured" else (None, None)),
     ("", "Ridge: audio $-$ state-only", lambda t: (metrics(glob.glob(f"outputs/linear_ridge{SUF[t]}/audio_operator+audio_participant/fold-*/metrics.csv")),
                                                   metrics(glob.glob(f"outputs/linear_ridge{SUF[t]}/speaker_state/fold-*/metrics.csv")))),

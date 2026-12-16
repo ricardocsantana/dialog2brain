@@ -1,50 +1,53 @@
 section,row,target,dz,pos,n,p,p_holm,stars
-NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),measured,0.009139961316064003,23,26,3.6e-05,0.00108,**
-NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),c4_motion6,0.0121757772498129,24,26,8e-06,0.000288,***
-NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),c4_m24cc5,0.013685656975826353,25,26,4e-06,0.000196,***
-NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",measured,0.006895448153805176,20,26,0.000404,0.009696,**
-NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",c4_motion6,0.008527179172752567,23,26,1.2e-05,0.000384,***
-NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",c4_m24cc5,0.009963558091762359,23,26,8e-06,0.000288,***
-NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",measured,0.01083775170940171,24,26,4e-06,0.000196,***
-NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",c4_motion6,0.013604097521367525,24,26,4e-06,0.000196,***
-NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",c4_m24cc5,0.014137986384615383,26,26,4e-06,0.000196,***
-NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",measured,0.004574150042735041,18,26,0.080648,0.307344,
-NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",c4_motion6,0.0060787765811965815,17,26,0.076836,0.307344,
-NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",c4_m24cc5,0.008191224743589744,18,26,0.010444,0.11435600000000001,
-NeuroEngage: beyond speaker state,"\quad silent scans, auditory",measured,0.01019352115384615,18,26,0.00482,0.06748,
-NeuroEngage: beyond speaker state,"\quad silent scans, auditory",c4_motion6,0.01689099691025641,20,26,0.000728,0.016744000000000002,*
-NeuroEngage: beyond speaker state,"\quad silent scans, auditory",c4_m24cc5,0.01624226762820513,22,26,8e-06,0.000288,***
-NeuroEngage: beyond speaker state,"\quad silent scans, language",measured,0.008208658589743584,20,26,0.00224,0.042559999999999994,*
-NeuroEngage: beyond speaker state,"\quad silent scans, language",c4_motion6,0.009240930974358975,19,26,0.007644,0.091728,
-NeuroEngage: beyond speaker state,"\quad silent scans, language",c4_m24cc5,0.012047251747863249,21,26,0.001412,0.02824,*
-NeuroEngage: beyond speaker state,"Full $-$ state-only, unseen participants",measured,0.015397790629428395,22,26,4e-06,0.000196,***
-NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,measured,0.005685069714447399,13,26,0.033808,0.292752,
-NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,c4_motion6,0.0058944997447317165,16,26,0.003992,0.059879999999999996,
-NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,c4_m24cc5,0.003229306161707959,15,26,0.048792,0.292752,
-NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",measured,0.0057500413701207405,13,26,0.032528,0.292752,
-NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",c4_motion6,0.005959736092503592,17,26,0.003548,0.058684,
-NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",c4_m24cc5,0.0032852180895899083,15,26,0.044008,0.292752,
-NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,measured,0.017942822875017337,26,26,4e-06,0.000196,***
-NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,c4_motion6,0.018367156071033834,26,26,4e-06,0.000196,***
-NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,c4_m24cc5,0.019168809323974925,26,26,4e-06,0.000196,***
-Marseille,Our-init fine-tune $-$ state-only,measured,0.026843031568687017,22,25,4e-06,0.000196,***
-Marseille,Our-init fine-tune $-$ state-only,c4_motion6,0.01655198612779614,21,25,0.000824,0.018128,*
-Marseille,Our-init fine-tune $-$ state-only,c4_m24cc5,0.011117216531106032,18,25,0.00228,0.042559999999999994,*
-Marseille,TRIBE-init fine-tune $-$ state-only,measured,-0.008660973861304566,6,25,0.041124,0.292752,
-Marseille,TRIBE-init fine-tune $-$ state-only,c4_motion6,-0.01187294788241629,4,25,0.000328,0.0082,**
+NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),measured,0.009139961316064003,23,26,3.6e-05,0.001188,**
+NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),c4_motion6,0.0121757772498129,24,26,8e-06,0.000312,***
+NeuroEngage: beyond speaker state,Full $-$ state-only (separate fit),c4_m24cc5,0.013685656975826353,25,26,4e-06,0.000208,***
+NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",measured,0.006895448153805176,20,26,0.000404,0.010908000000000001,*
+NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",c4_motion6,0.008527179172752567,23,26,1.2e-05,0.00042,***
+NeuroEngage: beyond speaker state,"Full $-$ state-only, MLP state projector",c4_m24cc5,0.009963558091762359,23,26,8e-06,0.000312,***
+NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",measured,0.01083775170940171,24,26,4e-06,0.000208,***
+NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",c4_motion6,0.013604097521367525,24,26,4e-06,0.000208,***
+NeuroEngage: beyond speaker state,"State+stimuli $-$ state, one model",c4_m24cc5,0.014137986384615383,26,26,4e-06,0.000208,***
+NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",measured,0.004574150042735041,18,26,0.080648,0.328992,
+NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",c4_motion6,0.0060787765811965815,17,26,0.076836,0.328992,
+NeuroEngage: beyond speaker state,"\quad silent scans, whole cortex",c4_m24cc5,0.008191224743589744,18,26,0.010444,0.124752,
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory",measured,0.01019352115384615,18,26,0.00482,0.08194,
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory",c4_motion6,0.01689099691025641,20,26,0.000728,0.018928,*
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory",c4_m24cc5,0.01624226762820513,22,26,8e-06,0.000312,***
+NeuroEngage: beyond speaker state,"\quad silent scans, language",measured,0.008208658589743584,20,26,0.00224,0.04928,*
+NeuroEngage: beyond speaker state,"\quad silent scans, language",c4_motion6,0.009240930974358975,19,26,0.007644,0.107016,
+NeuroEngage: beyond speaker state,"\quad silent scans, language",c4_m24cc5,0.012047251747863249,21,26,0.001412,0.032476000000000005,*
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory, confederate stream only",measured,0.00955696504273504,18,26,0.009184,0.119392,
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory, confederate stream only",c4_motion6,0.010416594987179489,20,26,0.005476,0.08214,
+NeuroEngage: beyond speaker state,"\quad silent scans, auditory, confederate stream only",c4_m24cc5,0.006687527670940173,18,26,0.062896,0.328992,
+NeuroEngage: beyond speaker state,"Full $-$ state-only, unseen participants",measured,0.015397790629428395,22,26,4e-06,0.000208,***
+NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,measured,0.005685069714447399,13,26,0.033808,0.32528,
+NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,c4_motion6,0.0058944997447317165,16,26,0.003992,0.071856,
+NeuroEngage: beyond speaker state,Ridge: audio $-$ state-only,c4_m24cc5,0.003229306161707959,15,26,0.048792,0.328992,
+NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",measured,0.0057500413701207405,13,26,0.032528,0.32528,
+NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",c4_motion6,0.005959736092503592,17,26,0.003548,0.06904,
+NeuroEngage: beyond speaker state,"Ridge: audio $-$ state, nested",c4_m24cc5,0.0032852180895899083,15,26,0.044008,0.328992,
+NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,measured,0.017942822875017337,26,26,4e-06,0.000208,***
+NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,c4_motion6,0.018367156071033834,26,26,4e-06,0.000208,***
+NeuroEngage: what adaptation updates,Fine-tuned $-$ frozen pretrained weights,c4_m24cc5,0.019168809323974925,26,26,4e-06,0.000208,***
+Marseille,Our-init fine-tune $-$ state-only,measured,0.026843031568687017,22,25,4e-06,0.000208,***
+Marseille,Our-init fine-tune $-$ state-only,c4_motion6,0.01655198612779614,21,25,0.000824,0.0206,*
+Marseille,Our-init fine-tune $-$ state-only,c4_m24cc5,0.011117216531106032,18,25,0.00228,0.04928,*
+Marseille,TRIBE-init fine-tune $-$ state-only,measured,-0.008660973861304566,6,25,0.041124,0.328992,
+Marseille,TRIBE-init fine-tune $-$ state-only,c4_motion6,-0.01187294788241629,4,25,0.000328,0.009184,**
 Marseille,TRIBE-init fine-tune $-$ state-only,c4_m24cc5,-0.0023967903120032585,14,25,0.498768,0.498768,
-Marseille,State $-$ clock only,measured,0.11088263728105555,24,25,4e-06,0.000196,***
-Marseille,State $-$ clock only,c4_motion6,0.09121829459296298,25,25,4e-06,0.000196,***
-Marseille,State $-$ clock only,c4_m24cc5,0.06859491548555556,24,25,4e-06,0.000196,***
-Marseille,"State+stimuli $-$ state, one model",measured,0.022734075925925933,24,25,8e-06,0.000288,***
-Marseille,"State+stimuli $-$ state, one model",c4_motion6,0.01922888814814815,24,25,4e-06,0.000196,***
-Marseille,"State+stimuli $-$ state, one model",c4_m24cc5,0.011964879259259256,24,25,2.8e-05,0.000868,***
-Marseille,"\quad silent scans, whole cortex",measured,0.04745938197651707,20,25,7.2e-05,0.002016,**
-Marseille,"\quad silent scans, whole cortex",c4_motion6,0.0324987418271463,19,25,0.004828,0.06748,
-Marseille,"\quad silent scans, whole cortex",c4_m24cc5,0.021347240526634628,16,25,0.107844,0.307344,
-Marseille,"\quad silent scans, auditory",measured,0.07264525533359618,22,25,4e-05,0.00116,**
-Marseille,"\quad silent scans, auditory",c4_motion6,0.05912339603636773,21,25,0.00012,0.0032400000000000003,**
-Marseille,"\quad silent scans, auditory",c4_m24cc5,0.05000792141900559,19,25,0.010396,0.11435600000000001,
-Marseille,"\quad silent scans, language",measured,0.04134240427497914,19,25,0.001196,0.025116,*
-Marseille,"\quad silent scans, language",c4_motion6,0.04117032237693429,20,25,0.000172,0.004472,**
-Marseille,"\quad silent scans, language",c4_m24cc5,0.027441070809018406,18,25,0.003452,0.058684,
+Marseille,State $-$ clock only,measured,0.11088263728105555,24,25,4e-06,0.000208,***
+Marseille,State $-$ clock only,c4_motion6,0.09121829459296298,25,25,4e-06,0.000208,***
+Marseille,State $-$ clock only,c4_m24cc5,0.06859491548555556,24,25,4e-06,0.000208,***
+Marseille,"State+stimuli $-$ state, one model",measured,0.022734075925925933,24,25,8e-06,0.000312,***
+Marseille,"State+stimuli $-$ state, one model",c4_motion6,0.01922888814814815,24,25,4e-06,0.000208,***
+Marseille,"State+stimuli $-$ state, one model",c4_m24cc5,0.011964879259259256,24,25,2.8e-05,0.0009519999999999999,***
+Marseille,"\quad silent scans, whole cortex",measured,0.04745938197651707,20,25,7.2e-05,0.002232,**
+Marseille,"\quad silent scans, whole cortex",c4_motion6,0.0324987418271463,19,25,0.004828,0.08194,
+Marseille,"\quad silent scans, whole cortex",c4_m24cc5,0.021347240526634628,16,25,0.107844,0.328992,
+Marseille,"\quad silent scans, auditory",measured,0.07264525533359618,22,25,4e-05,0.00128,**
+Marseille,"\quad silent scans, auditory",c4_motion6,0.05912339603636773,21,25,0.00012,0.0036,**
+Marseille,"\quad silent scans, auditory",c4_m24cc5,0.05000792141900559,19,25,0.010396,0.124752,
+Marseille,"\quad silent scans, language",measured,0.04134240427497914,19,25,0.001196,0.028704,*
+Marseille,"\quad silent scans, language",c4_motion6,0.04117032237693429,20,25,0.000172,0.004988,**
+Marseille,"\quad silent scans, language",c4_m24cc5,0.027441070809018406,18,25,0.003452,0.06904,
