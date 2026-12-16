@@ -33,7 +33,7 @@ build_pvalues.py       Every reported p-value, from the aggregated tables
 configs/*.yaml         The control experiments (nested, frozen, held-out
                        participants, Marseille clock ladder, long-context ridge)
 paper/                 One script per paper table or in-text number (see below)
-results/               Every per-run score the paper uses, compact (52 MB)
+results/               Every per-run score the paper uses, compact (53 MB)
 unpack_results.py      Rebuilds outputs/<run>/metrics.csv from results/
 figures/               Cortical gain maps (Figure 2 and Figure S1)
 outputs/tables/        The aggregated result tables, as reported
