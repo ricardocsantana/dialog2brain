@@ -75,7 +75,7 @@ ROWS = [
     ("Confederate + participant audio (best)", NE, "linear", "audio_operator+audio_participant", "dialog2brain", None, None, False),
     ("All four modalities", NE, "linear", "audio_operator+audio_participant+text_without_tags+video", "dialog2brain", None, None, False),
     ("sec", r"\textit{Adaptation}: audio layout $\times$ initialization"),
-    (r"Dual audio, fused / TRIBE init (ours)\textsuperscript{\dag}", NE, "tribe", "dual_audio_tribe_init", "dialog2brain", "dual_vs_merged_tribe_init", None, False),
+    (r"Dual audio, fused / TRIBE init (ours)\textsuperscript{\dag}", NE, "tribe", "dual_audio_tribe_init", "dialog2brain", "dual_vs_merged_tribe_init", "dual_vs_merged_tribe_init_denoised", False),
     (r"Dual audio, fused / random init\textsuperscript{\dag}", NE, "tribe", "dual_audio_random_init", "dialog2brain", "dual_vs_merged_random_init", None, False),
     (r"Single merged audio / TRIBE init\textsuperscript{\dag}", NE, "tribe", "merged_audio_tribe_init", "dialog2brain", "pretrained_init_effect_merged", None, False),
     (r"Single merged audio / random init\textsuperscript{\dag}", NE, "tribe", "merged_audio_random_init", "dialog2brain", None, None, False),

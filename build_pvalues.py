@@ -135,6 +135,10 @@ COMPARISONS: tuple[tuple[str, tuple[str, str, str], tuple[str, str, str], tuple[
     ("marseille_finetune_init_denoised", ("transfer", "best_weights_finetune_marseille_denoised", "marseille_denoised"), ("transfer", "tribe_weights_train_marseille_denoised", "marseille_denoised"), ("all",), "denoised"),
     ("speaker_state_vs_dual_audio_denoised", ("tribe", "speaker_state_only", "dialog2brain_motion6"), ("tribe", "dual_audio_tribe_init", "dialog2brain_motion6"), EVAL_STATES, "denoised"),
     ("linear_speaker_state_vs_dual_audio_denoised", ("linear_motion6", "speaker_state", "dialog2brain_motion6"), ("linear_motion6", "audio_operator+audio_participant", "dialog2brain_motion6"), EVAL_STATES, "denoised"),
+    # Dual vs merged audio on the denoised target: the paper reports this
+    # comparison in the text and Table 1, so it is corrected with the rest of
+    # the denoised family rather than left as an uncorrected follow-up.
+    ("dual_vs_merged_tribe_init_denoised", ("tribe", "dual_audio_tribe_init", "dialog2brain_motion6"), ("tribe", "merged_audio_tribe_init", "dialog2brain_motion6"), EVAL_STATES, "denoised"),
 )
 
 # --- Test B: above-chance claims --------------------------------------------

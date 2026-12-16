@@ -18,5 +18,5 @@ for f in sorted(Path("results").glob("*__*.csv.gz")):
     for path, rows in table.groupby("path"):
         out = Path("outputs") / path / name
         out.parent.mkdir(parents=True, exist_ok=True)
-        rows.drop(columns="path").to_csv(out, index=False)
+        rows.drop(columns="path").to_csv(out, index=False, na_rep="nan")
     print(f"{f.name}: {table.path.nunique()} runs")
