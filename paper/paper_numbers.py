@@ -60,7 +60,7 @@ for ds in TARGETS:
 
 say("\n## B2. Full − state by network group (Yeo-17 network averages)")
 GROUPS = {"visual {1,2}": [1, 2], "auditory {4}": [4], "visual+auditory {1,2,4}": [1, 2, 4],
-          "language {15,17}": [15, 17], "lang/DMN/control {11-17}": list(range(11, 18))}
+          "language {14,17}": [14, 17], "lang/DMN/control {11-17}": list(range(11, 18))}
 for ds in TARGETS:
     say(f"\n{ds}:")
     for name, nets in GROUPS.items():
@@ -102,12 +102,15 @@ say("\n## B7. Nested controls (fused design, 3 seeds), all TRs and silent-scan T
 MODEL = {"fuse_state_only": "state", "fuse_state_text": "state+text", "fuse_state_all": "state+all",
          "fuse_conftext": "state+conftext", "fuse_confall": "state+confall", "fuse_parttext": "state+parttext"}
 recs = []
-for f in [f for f in glob.glob("outputs/tribe_nested_*/*/fold-*/scan_scores.csv") if "tribe_nested_marseille" not in f]:
+for f in [f for f in glob.glob("outputs/tribe_nested_*/*/fold-*/scan_scores.csv") if "marseille" not in f]:
     run = Path(f).parts[-3]; m = re.match(r"(.+?)(_c4_motion6|_c4_m24cc5|_motion6)?_seed(\d+)$", run)
     s = pd.read_csv(f); s["model"] = MODEL[m.group(1)]; s["target"] = {v: k for k, v in SUF.items()}[m.group(2) or ""]; s["seed"] = int(m.group(3))
     recs.append(s)
 S = pd.concat(recs, ignore_index=True)
-S["roi"] = S.roi.map({"all": "whole", "lang_15_17": "language", "aud_4": "auditory"})
+# "language" is Yeo ids {14, 17} (TempPar, DefaultB) and exists only for the state and state+all models
+# on the measured and C4 targets.
+# "nets_15_17" (DefaultC, DefaultB) is the region an earlier version mislabelled as language.
+S["roi"] = S.roi.map({"all": "whole", "lang_14_17": "language", "lang_15_17": "nets_15_17", "aud_4": "auditory"})
 S.loc[S.n_clean < 30, "z_clean"] = np.nan
 long = pd.concat([S[S.k == 2].assign(mask="all", z=S.z_all), S[S.k == 2].assign(mask="silent2", z=S.z_clean),
                   S[S.k == 3].assign(mask="silent3", z=S.z_clean)])
@@ -115,21 +118,28 @@ say(f"seeds per model: {long.groupby('model').seed.unique().map(sorted).to_dict(
 sub = long.groupby(["target", "mask", "roi", "model", "subject"]).z.mean()
 CON = [("state+text", "state"), ("state+all", "state"), ("state+all", "state+text"), ("state+conftext", "state"),
        ("state+confall", "state"), ("state+parttext", "state"), ("state+parttext", "state+conftext")]
+HAVE = set(sub.index.droplevel("subject"))
 nest = []
 for t in TARGETS:
-    for roi in ("whole", "language", "auditory"):
+    for roi in ("whole", "language", "nets_15_17", "auditory"):
         for mk in ("all", "silent2", "silent3"):
             for a, b in CON:
+                if not {(t, mk, roi, a), (t, mk, roi, b)} <= HAVE:
+                    continue
                 d = (sub.loc[(t, mk, roi, a)] - sub.loc[(t, mk, roi, b)]).dropna()
                 nest.append(dict(target=t, roi=roi, mask=mk, contrast=f"{a} - {b}", diff=d.mean(), pos=f"{(d > 0).sum()}/{len(d)}", p=signflip(d.values)))
 N = pd.DataFrame(nest); N.to_csv(OUT / "nested_table.csv", index=False)
-ref = pd.read_csv(REF).set_index(["target", "roi", "mask", "contrast"]) if REF.exists() else None
+# the reference table predates the label fix: its "language" is networks {15, 17}
+ref = pd.read_csv(REF).replace({"roi": {"language": "nets_15_17"}}).set_index(["target", "roi", "mask", "contrast"]) if REF.exists() else None
 cell = lambda r: f"{r['diff']:+.4f} ({r['pos']}, {'p<.001' if r['p'] < .001 else f'p={r[chr(112)]:.3f}'})"
 flips = []
 for t in TARGETS:
-    for roi in ("whole", "language", "auditory"):
+    for roi in ("whole", "language", "nets_15_17", "auditory"):
+        have = dict.fromkeys(N[(N.target == t) & (N.roi == roi)].contrast)
+        if not have:
+            continue
         say(f"\n**{t} / {roi}** (new; October value in brackets)\n\n| contrast | all TRs | silent ±2 s | silent ±3 s |\n|---|---|---|---|")
-        for c in dict.fromkeys(N.contrast):
+        for c in have:
             cells = []
             for mk in ("all", "silent2", "silent3"):
                 r = N[(N.target == t) & (N.roi == roi) & (N["mask"] == mk) & (N.contrast == c)].iloc[0]

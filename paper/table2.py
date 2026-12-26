@@ -75,7 +75,7 @@ ROWS = [
     ("", "State+stimuli $-$ state, one model", lambda t: (scans("fuse_state_all", t), scans("fuse_state_only", t))),
     ("", "\\quad silent scans, whole cortex", lambda t: (scans("fuse_state_all", t, col="z_clean"), scans("fuse_state_only", t, col="z_clean"))),
     ("", "\\quad silent scans, auditory", lambda t: (scans("fuse_state_all", t, "aud_4", "z_clean"), scans("fuse_state_only", t, "aud_4", "z_clean"))),
-    ("", "\\quad silent scans, language", lambda t: (scans("fuse_state_all", t, "lang_15_17", "z_clean"), scans("fuse_state_only", t, "lang_15_17", "z_clean"))),
+    ("", "\\quad silent scans, language", lambda t: (scans("fuse_state_all", t, "lang_14_17", "z_clean"), scans("fuse_state_only", t, "lang_14_17", "z_clean"))),
     # The confederate's stream alone (words, audio, video) on silent scans: the paper cites it in the
     # text, so it is corrected with the rest of the table.
     ("", "\\quad silent scans, auditory, confederate stream only", lambda t: (scans("fuse_confall", t, "aud_4", "z_clean", root="outputs/tribe_nested_conf"), scans("fuse_state_only", t, "aud_4", "z_clean"))),
@@ -94,7 +94,7 @@ ROWS = [
     ("", "State+stimuli $-$ state, one model", lambda t: (mscans("fuse_state_all", t), mscans("fuse_state_only", t))),
     ("", "\\quad silent scans, whole cortex", lambda t: (mscans("fuse_state_all", t, "z_clean"), mscans("fuse_state_only", t, "z_clean"))),
     ("", "\\quad silent scans, auditory", lambda t: (mscans("fuse_state_all", t, "z_clean", "aud_4"), mscans("fuse_state_only", t, "z_clean", "aud_4"))),
-    ("", "\\quad silent scans, language", lambda t: (mscans("fuse_state_all", t, "z_clean", "lang_15_17"), mscans("fuse_state_only", t, "z_clean", "lang_15_17"))),
+    ("", "\\quad silent scans, language", lambda t: (mscans("fuse_state_all", t, "z_clean", "lang_14_17"), mscans("fuse_state_only", t, "z_clean", "lang_14_17"))),
 ]
 
 recs = []

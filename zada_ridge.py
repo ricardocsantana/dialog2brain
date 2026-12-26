@@ -114,7 +114,7 @@ def network_means(r: np.ndarray, net: np.ndarray | None) -> dict[str, float]:
     out = {"whole": fisher_mean(r)}
     if net is not None:
         out["auditory"] = fisher_mean(r[np.isin(net, [4])])
-        out["language"] = fisher_mean(r[np.isin(net, [15, 17])])
+        out["language"] = fisher_mean(r[np.isin(net, [14, 17])])
     return out
 
 

@@ -71,10 +71,12 @@ def gain_over_floor(
     )
 
 
+# Order of the ids in atlases/yeo17_fsaverage5.npy (1-17). It is NOT the alphabetical
+# ContA, ContB, ContC, DefaultA, ... order that an earlier version of this list assumed.
 YEO17_LABELS = [
     "VisCent", "VisPeri", "SomMotA", "SomMotB", "DorsAttnA", "DorsAttnB",
-    "SalVentAttnA", "SalVentAttnB", "LimbicA", "LimbicB", "ContA", "ContB",
-    "ContC", "DefaultA", "DefaultB", "DefaultC", "TempPar",
+    "SalVentAttnA", "SalVentAttnB", "LimbicA", "LimbicB", "ContC", "ContA",
+    "ContB", "TempPar", "DefaultC", "DefaultA", "DefaultB",
 ]
 
 
